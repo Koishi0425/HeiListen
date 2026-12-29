@@ -71,6 +71,8 @@ try {
                      '-p:DebugType=None', '-p:DebugSymbols=false')
         dotnet publish $project -c Release -r win-x64 -o $output --nologo @options
         if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed for $variant" }
+        # Project references may bring symbols from an earlier solution build.
+        Get-ChildItem -LiteralPath $output -File -Filter '*.pdb' -Recurse | Remove-Item -Force
         if ($full) { Add-RuntimeNotices $output }
         $modelPath = Join-Path $output $model
         $notices = @('NOTICE.txt', 'LICENSE-Apache-2.0.txt', 'LICENSE-onnxruntime.txt', 'ThirdPartyNotices-onnxruntime.txt')
@@ -83,15 +85,20 @@ try {
         if ($full -ne (Test-Path -LiteralPath (Join-Path $output 'coreclr.dll'))) { throw 'Wrong runtime variant.' }
         $exe = Join-Path $output '黑听助手.exe'
         if ((Get-Item -LiteralPath $exe).VersionInfo.FileVersion -ne "$version.0") { throw 'Version mismatch.' }
-        Test-HeiListenPackage $exe
+        $zip = Join-Path $stage $file
+        [IO.Compression.ZipFile]::CreateFromDirectory($output, $zip, [IO.Compression.CompressionLevel]::Optimal, $false, [Text.Encoding]::UTF8)
+        $unpacked = Join-Path $stage "$variant 解压验证"
+        [IO.Compression.ZipFile]::ExtractToDirectory($zip, $unpacked)
+        if (Get-ChildItem -LiteralPath $unpacked -File -Recurse | Where-Object { $_.Extension -in '.wav', '.pdb', '.log', '.tmp', '.cs', '.ps1' }) {
+            throw "Unexpected test or development files in $file"
+        }
+        Test-HeiListenPackage (Join-Path $unpacked '黑听助手.exe')
         if ($launcher) {
             $local = Join-Path $PSScriptRoot 'dist\win-x64'
             New-Item -ItemType Directory -Path $local -Force | Out-Null
             Get-ChildItem -LiteralPath $output | Copy-Item -Destination $local -Recurse -Force
             Test-HeiListenPackage (Join-Path $PSScriptRoot '黑听助手.exe')
         }
-        $zip = Join-Path $stage $file
-        [IO.Compression.ZipFile]::CreateFromDirectory($output, $zip, [IO.Compression.CompressionLevel]::Optimal, $false, [Text.Encoding]::UTF8)
         $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
         $sums += "$hash  $file"
     }
