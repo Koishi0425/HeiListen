@@ -1,0 +1,28 @@
+# .NET, editor and test outputs
+bin/
+obj/
+.cache/
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+TestResults/
+
+# Local builds and release archives
+/dist/
+/黑听助手.exe
+/artifacts/
+
+# Restored by tools/speech/Get-Model.ps1, shipped only in releases
+/models/**/*.onnx
+/models/**/tokens.txt
+
+# Local configuration and signing material
+.env
+.env.*
+*.pfx
+*.snk
+*.key
+Thumbs.db
+.DS_Store
