@@ -8,11 +8,14 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../src/Desktop/Browser/TabCapture.cs"/>
-    <EmbeddedResource Include="$(Web)/*" Exclude="$(Web)/app.js" LogicalName="Web/%(Filename)%(Extension)"/>
+    <EmbeddedResource Include="$(Web)/*" Exclude="$(Web)/app.js;$(Web)/pcm.js" LogicalName="Web/%(Filename)%(Extension)"/>
     <EmbeddedResource Include="$(IntermediateOutputPath)probe.js" LogicalName="Web/app.js"/>
+    <EmbeddedResource Include="$(IntermediateOutputPath)pcm-test.js" LogicalName="Web/pcm.js"/>
   </ItemGroup>
   <Target Name="TestFixture" BeforeTargets="PrepareResources">
     <WriteLinesToFile File="$(IntermediateOutputPath)probe.js" Overwrite="true"
       Lines="$([MSBuild]::Escape($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/fixture.js'))))%0A$([MSBuild]::Escape($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/$(Web)/app.js'))))"/>
+    <WriteLinesToFile File="$(IntermediateOutputPath)pcm-test.js" Overwrite="true"
+      Lines="$([MSBuild]::Escape($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/$(Web)/pcm.js'))))%0A$([MSBuild]::Escape($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/meter.js'))))"/>
   </Target>
 </Project>

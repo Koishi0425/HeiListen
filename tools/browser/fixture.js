@@ -22,11 +22,10 @@
     }
   };
   const fail = message => report('FAIL ' + message);
-  const delays = [600, 350, 0, 600];
   const originalConnect = AudioNode.prototype.connect;
   const connect = (node, ...args) => originalConnect.call(node, ...args);
   const playback = new Map();
-  let selected = false, step = 0, fixtureCtx;
+  let selected = false, fixtureCtx;
   window.addEventListener('error', e => fail(e.message));
   window.addEventListener('unhandledrejection', e => fail(e.reason));
 
@@ -35,7 +34,6 @@
   function probe(ctx) {
     const channels = ctx.createChannelMerger(4);
     const mix = ctx.createGain();
-    const analyser = ctx.createScriptProcessor(1024, 4, 1);
     function tap(node, index) {
       const splitter = ctx.createChannelSplitter(2);
       connect(node, splitter);
@@ -43,35 +41,16 @@
       connect(splitter, channels, 1, index + 1);
     }
     tap(mix, 2);
-    connect(channels, analyser);
-    connect(analyser, ctx.destination);
-    const n = ctx.sampleRate;
-    const ring = [new Float32Array(n), new Float32Array(n)];
-    let samples = 0, stable = 0;
-    analyser.onaudioprocess = ({inputBuffer: data}) => {
-      if (step === delays.length) return;
-      const frames = Math.round(delays[step] * n / 1000);
-      let good = true;
-      for (let c = 0; c < 2; c++) {
-        const input = data.getChannelData(c);
-        const output = data.getChannelData(c + 2);
-        let energy = 0, error = 0;
-        for (let i = 0; i < input.length; ++i) {
-          const pos = (samples + i) % n;
-          ring[c][pos] = input[i];
-          const predicted = ring[c][(pos + n - frames) % n];
-          energy += predicted ** 2;
-          error += (output[i] - predicted) ** 2;
-        }
-        if (energy < 1 || error > energy * .001) good = false;
-      }
-      samples += data.length;
-      stable = good ? stable + 1 : 0;
-      if (stable === 4) {
-        report('STEREO ' + delays[step++]);
-        stable = 0;
-      }
-    };
+    ctx.audioWorklet.addModule('/pcm.js').then(() => {
+      const analyser = new AudioWorkletNode(ctx, 'stereo-meter', {
+        channelCount: 4, channelCountMode: 'explicit', channelInterpretation: 'discrete',
+        outputChannelCount: [1]
+      });
+      analyser.port.onmessage = e => report(e.data);
+      analyser.onprocessorerror = () => fail('AudioWorklet meter failed');
+      connect(channels, analyser);
+      connect(analyser, ctx.destination);
+    }).catch(err => fail(err.message));
     return {mix, tap};
   }
 
