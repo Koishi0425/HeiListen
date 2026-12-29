@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选择声音来源 · 黑听助手</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+  <header><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>黑听助手</header>
+  <section>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 180 100" fill="none">
+        <rect x="40" y="4" width="100" height="80" rx="14" fill="#efedff" stroke="#bab5fa" stroke-width="2"/>
+        <path d="M41 27H139" stroke="#bab5fa" stroke-width="2"/>
+        <circle cx="54" cy="16" r="3" fill="#aaa3fa"/><circle cx="64" cy="16" r="3" fill="#aaa3fa"/>
+        <rect x="59" y="36" width="90" height="56" rx="13" fill="#6054df"/>
+        <path class="wave" d="M77 60v8m9-14v20m9-26v32m9-22v12m9-18v24m9-20v16m9-12v8" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        <path d="M20 32v12M14 38h12m133-20v8m-4-4h8" stroke="#a39af6" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 id="heading">选择直播或视频标签页</h1>
+    <p id="hint" role="status">在弹窗中选中正在播放的标签页，勾选「共享标签页音频」，再点击「共享」。</p>
+    <p id="playback" role="status" hidden></p>
+    <button id="choose" disabled>正在连接…</button>
+    <p class="help" id="help">共享期间请保留此页，可以切换窗口或最小化浏览器。</p>
+  </section>
+  <footer><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 6 8 11 8 11s8-5 8-11V5Z"/><path d="m8 11 3 3 5-5"/></svg>仅在本机转写声音，不保存音频和画面</footer>
+</main>
+</body>
+</html>

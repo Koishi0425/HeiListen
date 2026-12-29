@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>黑听助手</AssemblyName>
+    <RootNamespace>HeiListen.Desktop</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>App.ico</ApplicationIcon>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <!-- WPF owns the window and per-monitor DPI. WinForms only provides the tray and screen enumeration. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <Version>1.1.0</Version>
+    <Product>HeiListen · 黑听助手</Product>
+    <Company>HeiListen</Company>
+    <Description>HeiListen · 黑听助手 · 本地实时中文字幕</Description>
+    <RepositoryUrl>https://github.com/Koishi0425/HeiListen</RepositoryUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Speech/Speech.csproj" />
+    <ProjectReference Include="../Capture/Capture.csproj" />
+    <EmbeddedResource Include="Browser/Web/*" LogicalName="Web/%(Filename)%(Extension)" />
+    <Content Include="../../models/zh-14m/*-epoch-99-avg-1.int8.onnx;../../models/zh-14m/tokens.txt;../../models/zh-14m/NOTICE.txt;../../models/zh-14m/LICENSE-*.txt;../../models/zh-14m/ThirdPartyNotices-onnxruntime.txt"
+             Link="models/zh-14m/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Resource Include="App.ico" />
+    <Content Include="../../使用说明.txt" Link="使用说明.txt" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- Keep one copy of the app and model. The root executable resolves the
+       published assembly relative to itself, even when opened from elsewhere. -->
+  <Target Name="CreateRootLauncher" AfterTargets="Publish" DependsOnTargets="_GetAppHostPaths"
+          Condition="'$(CreateRootLauncher)' == 'true'">
+    <CreateAppHost AppHostSourcePath="$(AppHostSourcePath)"
+                   AppHostDestinationPath="$(MSBuildProjectDirectory)\..\..\$(AssemblyName).exe"
+                   AppBinaryName="dist\win-x64\$(AssemblyName).dll"
+                   IntermediateAssembly="$(PublishDir)$(AssemblyName).dll"
+                   WindowsGraphicalUserInterface="true" />
+  </Target>
+</Project>

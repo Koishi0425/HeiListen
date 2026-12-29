@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Desktop/Desktop.csproj" />
+    <Project Path="src/Capture/Capture.csproj" />
+    <Project Path="src/Speech/Speech.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/browser/BrowserCheck.csproj" />
+    <Project Path="tools/capture/CaptureCheck.csproj" />
+    <Project Path="tools/desktop/DesktopCheck.csproj" />
+    <Project Path="tools/overlay/OverlayCheck.csproj" />
+    <Project Path="tools/speech/SpeechCheck.csproj" />
+    <Project Path="tools/tabtest/TabCheck.csproj" />
+    <Project Path="tools/timing/Timing.csproj" />
+  </Folder>
+</Solution>

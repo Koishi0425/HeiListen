@@ -1,0 +1,20 @@
+Streaming Mandarin speech recognition
+
+Model  sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23
+Unmodified INT8 encoder, decoder, joiner and token list from the release.
+License  Apache-2.0 (LICENSE-Apache-2.0.txt)
+https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23
+https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23.tar.bz2
+
+sherpa-onnx 1.13.8 (C# API and win-x64 native runtime)
+The Next-gen Kaldi development team
+Copyright 2019-2023 Xiaomi Corporation
+License  Apache-2.0 (LICENSE-Apache-2.0.txt)
+https://www.nuget.org/packages/org.k2fsa.sherpa.onnx/1.13.8
+https://www.nuget.org/packages/org.k2fsa.sherpa.onnx.runtime.win-x64/1.13.8
+
+ONNX Runtime 1.28.2 (included in the native runtime)
+Copyright (c) Microsoft Corporation
+License  MIT (LICENSE-onnxruntime.txt)
+Additional notices in ThirdPartyNotices-onnxruntime.txt
+https://github.com/microsoft/onnxruntime/tree/v1.28.2

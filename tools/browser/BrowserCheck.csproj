@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Web>../../src/Desktop/Browser/Web</Web>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Desktop/Browser/TabCapture.cs"/>
+    <EmbeddedResource Include="$(Web)/*" Exclude="$(Web)/app.js" LogicalName="Web/%(Filename)%(Extension)"/>
+    <EmbeddedResource Include="$(IntermediateOutputPath)probe.js" LogicalName="Web/app.js"/>
+  </ItemGroup>
+  <Target Name="TestFixture" BeforeTargets="PrepareResources">
+    <WriteLinesToFile File="$(IntermediateOutputPath)probe.js" Overwrite="true"
+      Lines="$([MSBuild]::Escape($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/fixture.js'))))%0A$([MSBuild]::Escape($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/$(Web)/app.js'))))"/>
+  </Target>
+</Project>

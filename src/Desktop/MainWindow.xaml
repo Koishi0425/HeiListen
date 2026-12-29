@@ -1,0 +1,147 @@
+<Window x:Class="HeiListen.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="黑听助手" Width="512" Height="714" MinWidth="460" MinHeight="430"
+        FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="14" Foreground="#1D2339"
+        WindowStyle="None" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" Icon="App.ico">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="52" GlassFrameThickness="0" ResizeBorderThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="NightView.xaml"/></ResourceDictionary.MergedDictionaries>
+            <Style x:Key="Label" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="#454D63"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+            <Style x:Key="Reading" TargetType="TextBlock" BasedOn="{StaticResource Label}">
+                <Setter Property="HorizontalAlignment" Value="Right"/>
+                <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition/><RowDefinition Height="44"/></Grid.RowDefinitions>
+        <Grid Margin="23,0,12,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="27" Height="27" CornerRadius="7">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint=".8,1">
+                            <GradientStop Color="#897CFF" Offset="0"/><GradientStop Color="#4437C8" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Path Stroke="White" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 0,6 V10 M 4,3 V13 M 8,0 V16 M 12,4 V12 M 16,6 V10" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="黑听助手" Margin="9,0,0,0" FontWeight="Bold" FontSize="17" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button Style="{StaticResource ChromeButton}" Content="&#xE921;" ToolTip="最小化到托盘" AutomationProperties.Name="最小化到托盘" Click="Minimize_Click"/>
+                <Button Style="{StaticResource ChromeButton}" Content="&#xE8BB;" ToolTip="退出黑听助手" AutomationProperties.Name="退出" Click="Close_Click"/>
+            </StackPanel>
+        </Grid>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <StackPanel Margin="24,0,24,8">
+                <Border Background="{StaticResource NightView}" Height="144" CornerRadius="14">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Top" Margin="16,14,0,0">
+                            <Path Stroke="White" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 0,5 V9 M 4,2 V12 M 8,0 V14 M 12,4 V10 M 16,6 V8" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Name="Status" Text="字幕预览" FontSize="13" Foreground="White"/>
+                        </StackPanel>
+                        <Button Click="Preview_Click" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,10,11,0"
+                                Background="#2FFFFFFF" Foreground="White" Padding="10,5" FontSize="12">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xE7B3;" FontSize="13" Margin="0,0,5,0"/>
+                                <TextBlock Text="桌面预览"/>
+                            </StackPanel>
+                        </Button>
+                        <Border Name="SampleBorder" Background="#B80A0F17" HorizontalAlignment="Center" VerticalAlignment="Bottom" CornerRadius="8" Padding="13,6" Margin="14,0,14,17">
+                            <TextBlock Name="Sample" Text="欢迎来到直播间，我们马上开始" Foreground="White" FontWeight="Bold" FontSize="18" TextTrimming="CharacterEllipsis">
+                                <TextBlock.Effect><DropShadowEffect Color="Black" BlurRadius="3" ShadowDepth="1" Direction="270"/></TextBlock.Effect>
+                            </TextBlock>
+                        </Border>
+                    </Grid>
+                </Border>
+                <Grid Margin="0,19,0,11">
+                    <TextBlock Style="{StaticResource Heading}" Text="音频来源"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Ellipse Name="Dot" Width="7" Height="7" Fill="#A6ADC1" Margin="0,0,7,0"/>
+                        <TextBlock Name="StateLabel" FontSize="12" Foreground="{StaticResource Muted}" Text="未开始"/>
+                    </StackPanel>
+                </Grid>
+                <Border Background="#F0F1F7" CornerRadius="10" Height="40" Padding="3" Name="Modes">
+                    <UniformGrid Columns="2">
+                        <RadioButton Checked="ModeChanged" Style="{StaticResource Segment}" Name="TabMode" AutomationProperties.Name="浏览器标签页">
+                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE774;"/><TextBlock Text="浏览器标签页"/></StackPanel>
+                        </RadioButton>
+                        <RadioButton Checked="ModeChanged" Style="{StaticResource Segment}" Name="WindowMode" AutomationProperties.Name="应用窗口">
+                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE8A7;"/><TextBlock Text="应用窗口"/></StackPanel>
+                        </RadioButton>
+                    </UniformGrid>
+                </Border>
+                <Grid Margin="0,11,0,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="136"/></Grid.ColumnDefinitions>
+                    <ComboBox Name="Browsers" AutomationProperties.Name="浏览器" TextSearch.TextPath="Name">
+                        <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Name}"/></DataTemplate></ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <ComboBox Name="Windows" AutomationProperties.Name="应用窗口列表" Visibility="Collapsed" TextSearch.TextPath="Label" SelectionChanged="WindowSelected">
+                        <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" ToolTip="{Binding Label}" TextTrimming="CharacterEllipsis"/></DataTemplate></ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Button Grid.Column="1" Name="RefreshButton" Click="Refresh_Click" Margin="6,0,0,0" Background="#F2F4F9" Width="36" Visibility="Collapsed" ToolTip="刷新窗口列表" FontFamily="Segoe Fluent Icons,Segoe MDL2 Assets" Content="&#xE72C;"/>
+                    <Button Grid.Column="2" Name="ActionButton" Margin="10,0,0,0" Padding="6,0" Height="38" Background="{StaticResource Accent}" Foreground="White" FontWeight="SemiBold" Click="Action_Click">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Name="ActionIcon" Text="&#xE768;" FontSize="13"/><TextBlock Name="ActionLabel" Text="选择标签页"/></StackPanel>
+                    </Button>
+                </Grid>
+                <TextBlock Name="Tip" Margin="0,9,0,0" Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" LineHeight="18"/>
+                <StackPanel Name="SyncPanel" Margin="0,10,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="102"/><ColumnDefinition/><ColumnDefinition Width="65"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="声音延后" Style="{StaticResource Label}"/>
+                        <Slider Name="DelaySlider" Grid.Column="1" Minimum="0" Maximum="1500" Value="450"
+                                TickFrequency="50" SmallChange="50" LargeChange="100" ValueChanged="DelayChanged"
+                                ToolTip="仅调整共享标签页的声音。设为 0 毫秒后重新共享，可直接使用浏览器原声。"
+                                AutomationProperties.Name="标签页声音延后毫秒数"/>
+                        <TextBlock Name="DelayReading" Grid.Column="2" Style="{StaticResource Reading}" Foreground="{StaticResource Accent}"/>
+                    </Grid>
+                    <TextBlock Name="SyncHint" Margin="0,3,0,0" Text="字幕比声音慢就调大，字幕抢先就调小。仅影响所选标签页。"
+                               TextWrapping="Wrap" Foreground="{StaticResource Muted}" FontSize="12" LineHeight="18"/>
+                </StackPanel>
+                <Border Height="1" Background="{StaticResource Line}" Margin="0,18,0,16"/>
+                <Grid Margin="0,0,0,7">
+                    <TextBlock Text="悬浮字幕" Style="{StaticResource Heading}"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <TextBlock Text="置顶显示" VerticalAlignment="Center" FontSize="13" Foreground="{StaticResource Muted}" Margin="0,0,9,0"/>
+                        <CheckBox Style="{StaticResource Switch}" Name="ShowCaptions" IsChecked="True" AutomationProperties.Name="置顶显示" Checked="VisibilityChanged" Unchecked="VisibilityChanged"/>
+                    </StackPanel>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="102"/><ColumnDefinition/><ColumnDefinition Width="65"/></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="36"/><RowDefinition Height="36"/><RowDefinition Height="36"/><RowDefinition Height="46"/></Grid.RowDefinitions>
+                    <TextBlock Text="字号" Style="{StaticResource Label}"/>
+                    <Slider Name="SizeSlider" Grid.Column="1" Minimum="16" Maximum="48" Value="26" ValueChanged="StyleChanged" AutomationProperties.Name="字幕字号"/>
+                    <TextBlock Grid.Column="2" Style="{StaticResource Reading}" Name="SizeReading"/>
+                    <TextBlock Grid.Row="1" Text="距底边" Style="{StaticResource Label}"/>
+                    <Slider Name="BottomSlider" Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="320" Value="72" TickFrequency="4" ValueChanged="StyleChanged" AutomationProperties.Name="字幕距底边"/>
+                    <TextBlock Grid.Row="1" Grid.Column="2" Style="{StaticResource Reading}" Name="BottomReading"/>
+                    <TextBlock Grid.Row="2" Text="背景不透明度" Style="{StaticResource Label}"/>
+                    <Slider Name="OpacitySlider" Grid.Row="2" Grid.Column="1" Minimum="0" Maximum="100" Value="72" ValueChanged="StyleChanged" AutomationProperties.Name="背景不透明度"/>
+                    <TextBlock Grid.Row="2" Grid.Column="2" Style="{StaticResource Reading}" Name="OpacityReading"/>
+                    <TextBlock Grid.Row="3" Text="显示器" Style="{StaticResource Label}"/>
+                    <ComboBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Name="Monitors" Height="34" FontSize="13" TextSearch.TextPath="Name" AutomationProperties.Name="字幕显示器" SelectionChanged="StyleChanged">
+                        <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Name}"/></DataTemplate></ComboBox.ItemTemplate>
+                    </ComboBox>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+        <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}" Background="#FAFBFD">
+            <Grid Margin="24,0" TextElement.Foreground="{StaticResource Muted}" TextElement.FontSize="12">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE72E;" FontSize="13" Margin="0,0,5,0"/>
+                    <TextBlock Text="中文 · 本地识别"/>
+                </StackPanel>
+                <TextBlock Name="Shortcut" Text="Ctrl + Alt + H   显示 / 隐藏字幕" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

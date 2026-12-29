@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6fb;color:#1d2038;font:15px/1.8 "Microsoft YaHei UI",system-ui,sans-serif;min-height:100vh;display:grid;place-items:center}
+main{width:min(480px,94%);margin:30px 0}
+header,footer,.logo{display:flex;align-items:center;justify-content:center}
+header{font-weight:650;font-size:19px;gap:10px;margin-bottom:20px}
+.logo{gap:2px;background:linear-gradient(135deg,#8476ff,#4941cc);border-radius:9px;width:32px;height:32px}
+i{width:2.6px;background:white;border-radius:6px;height:7px}
+i:nth-child(2){height:16px}
+i:nth-child(3){height:22px}
+i:nth-child(4){height:13px}
+section{background:white;text-align:center;padding:38px 42px 25px;border-radius:24px;border:1px solid #e6e6f1;box-shadow:0 12px 42px #2727710a}
+.art svg{width:170px}
+h1{font-size:24px;line-height:1.5;margin:13px 0 10px}
+p,footer{color:#62677d;margin:0}
+button{font:inherit;font-size:16px;font-weight:600;border:0;background:#5c50dc;color:white;border-radius:11px;width:100%;padding:11px 12px;margin:24px 0 16px;cursor:pointer}
+button:hover{background:#4e41cb}
+button:disabled{opacity:.65;cursor:default}
+.live button{color:#b13244;background:#fff0f1}
+.live button:hover{background:#fce2e5}
+.help,footer{font-size:13px}
+.help{color:#767b90}
+#playback{margin-top:16px;padding:9px 12px;border-radius:9px;font-size:13px;color:#5145bf;background:#f2f1ff}
+#playback.warning{color:#874009;background:#fff2dd}
+footer{gap:6px;margin-top:16px}
+@media(max-width:450px){section{padding:24px}}
